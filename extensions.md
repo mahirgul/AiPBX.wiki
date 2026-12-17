@@ -1,0 +1,101 @@
+# Extensions
+
+**PBX → Extensions** lists every extension with its state (*Registered*, *On a Call*,
+*Unreachable*), its SIP password and its settings. A user and an extension are one record: a user
+added under **System → Users** with an extension appears here. An extension can also be marked
+**Device only (no portal user)** for a shared or unattended phone; it cannot sign in to the portal
+or mobile app. Portal users may have no extension at all. Fax users are not listed here; they are on **Fax → Fax Units** (see
+[Fax users](fax-users)).
+
+Every change goes to Asterisk with **Apply** ([Portal basics](portal)). Each extension becomes
+`/etc/asterisk/pbx/pjsip_ext_<number>.conf`.
+
+## The table
+
+- **Copy the SIP password** (the copy button beside the hidden password) puts it on the clipboard
+  without showing it, for typing into a phone or softphone.
+- **Phone keys** (⊞) opens the user's key layout for desk phones ([Desk phones](phones#key-layout)).
+- **Remove** deletes the extension only; the user account stays.
+
+## The form
+
+The editor has five tabs: **Basic Settings**, **Call Routing & Forwarding**, **Groups & Pickup**,
+**Voicemail** and **Advanced SIP & Media**. Save the form, then Apply the pending changes.
+
+| Field | Meaning |
+|-------|---------|
+| Full name, Extension no | Required. The name is shown to the people this extension calls. |
+| SIP password | For desk phones, softphones, the web phone and the apps. Separate from the portal password. |
+| SIP authentication | *Enabled* (default) asks every phone for the password. *Disabled* lets a device in by its From header alone: only for devices on a trusted network that cannot authenticate. The web phone and the mobile app always use a password: left empty, a random one is set and handed to them. |
+| Internal / External Call CID | The number sent on internal and outbound calls. Which one an outbound route uses is set on the route; a fixed caller ID on the route comes first. |
+| Calling permission group, Outbound route group | Which numbers the extension may dial and which outbound routes it uses ([Outbound routes](outbound-routes)). |
+| Boss - Secretary group | Puts the extension into a boss/secretary pair. The secretary filter applies to internal calls and to every call that reaches the boss from outside: an inbound route, an IVR key, a time condition or an announcement. |
+| Voicemail | Box on or off, PIN (empty: the extension number), e-mail with or without the recording, and when calls go there: no answer, unreachable or always ([Voicemail](voicemail)). |
+| Send the caller in a header | Sends the caller in P-Asserted-Identity. On by default; some desk phones (NEC DT700/DT800) show "asterisk" as the caller without it. A caller who hides their number stays hidden. Turn it off only for a phone that has trouble with it. |
+| Active | Off: the extension cannot register or call, and the user cannot sign in. |
+| Device only (no portal user) | For a lobby, door or meeting-room phone or a shared line. The extension registers as a SIP phone and is an extension everywhere (ring groups, queues, BLF keys, inbound routes, provisioning, call records), but it is no person: it cannot sign in to the portal or the mobile app by any way, is not listed under System Users and does not appear in chat. Off by default. An administrator's or your own account cannot be made device only. A [line key](phones#key-layout) of a desk phone can carry such an extension next to the user's own. |
+
+### Follow Me
+
+**Call Routing & Forwarding → Follow Me** rings up to five more numbers for the extension: a mobile, an
+outside number or another extension. Users set their own on **My Phone**.
+
+| Order | What rings |
+| --- | --- |
+| One after the other (default) | The extension for its *No answer timeout*, then each number for *Ring each number*, in the order written. When nobody answers, the extension's own no-answer handling follows (forward on no answer, voicemail) |
+| All together | The extension and every number at once, for the *No answer timeout* |
+
+An unreachable extension (no phone registered) goes straight to the numbers. Do not disturb and Always forward
+come first; Forward on busy is unchanged.
+
+With **The answerer presses 1** on (default), the person who picks up hears "press 1 to accept the call". Anything
+else, such as a mobile's voicemail answering, hangs that number up and the call goes on. Outside numbers are
+dialled with the extension's own calling permissions and outbound routes. A number that is itself an extension
+with Follow Me does not start its own list (no loops).
+
+### SIP settings
+
+For the extension's desk phone or softphone only; the web phone and the mobile apps keep their own.
+**Default** leaves the system's value, so leave a field on Default unless a phone needs otherwise.
+
+| Setting | Values | Note |
+|---------|--------|------|
+| Transport | UDP, TCP, TLS | Default follows the transport the phone registered on, which suits nearly every phone. A chosen one must match the phone, or calls do not reach it. See [Transports](transports). |
+| DTMF mode | RFC 4733, Inband, SIP INFO, Auto | How key presses are sent. |
+| Media encryption | Off, SRTP (SDES), DTLS-SRTP | Choose the method the device supports; DTLS-SRTP is normally used for WebRTC-capable devices. |
+| Optimistic media encryption, ICE | Yes / No | Device-specific negotiation/NAT behavior. Leave Default unless the device requires an override. |
+| Media address | address | Advertised media address override for this endpoint. Check the server NAT configuration before setting it. |
+| Force rport, Rewrite contact, Symmetric RTP | Yes / No | NAT options, for a phone behind a router that rewrites its addresses. |
+| Direct media | Yes / No | Lets audio flow between two phones directly, past the PBX. |
+| Codecs, in order | opus, g722, alaw, ulaw, g729 | Comma separated. Empty: the system list. |
+| Devices at once | a number | How many devices may register with this extension at the same time. |
+| Check interval (seconds) | a number | How often Asterisk checks the phone. 0: never. Empty: the system value. |
+| RTP timeout, RTP keepalive | seconds | Timeout controls how long missing RTP is tolerated; keepalive sends periodic RTP to maintain NAT state. Empty inherits the system value. |
+| Prompt language | a language | The language of the prompts this extension hears. |
+
+### G.729
+
+![AiPBX checks for a compatible signed G.729 package, loads it in Asterisk, and continues with a warning if it is unavailable](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/img/g729-install.svg)
+
+AiPBX installs the matching signed G.729 module during installation and upgrade. If the package
+is unavailable or fails verification, the rest of the installation continues. G.729 is used for calls
+when it is allowed in Asterisk Settings or the extension codec list. On the server, as root:
+
+```
+aipbx-codec-g729 install    # downloads the prebuilt codec_g729.so, verifies it, loads it
+aipbx-codec-g729 status     # installed / not installed
+aipbx-codec-g729 remove
+```
+
+[AiPBX-g729](https://github.com/mahirgul/AiPBX-g729) builds the GPL-3.0 module for Ubuntu 26.04
+on amd64 and arm64 using bcg729. The helper checks the Ed25519 signature and SHA-256 before loading
+a downloaded module. If there is no prebuilt file for your Asterisk version, manual
+`aipbx-codec-g729 install` can build it locally using `asterisk-dev`, `libbcg729-dev` and `gcc`.
+The automatic step uses signed prebuilt packages. If you remove the module, the next AiPBX upgrade
+will try to install it again.
+
+Budget about one CPU core per 100 calls converted to or from G.729 with bcg729. Calls that use
+G.729 on both sides can pass the encoded audio through without transcoding.
+
+For anything not listed, use [Advanced Configuration](advanced-config), which can also apply a
+setting to all extensions at once.
