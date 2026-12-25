@@ -3,10 +3,10 @@
 Asterisk core tuning, SIP protocol timers, adaptive jitter buffering, night maintenance restart
 windows, log diagnostics, and spoken status announcements.
 
-- Core tuning & night maintenance: **System → PBX Settings → Tuning & Ops** (`/asterisk-settings`).
+- Core tuning & night maintenance: **PBX → PBX Settings → Tuning & Ops** (`/asterisk-settings`).
 - Live SIP debug & log rotation: **Troubleshooting → Asterisk Logs** (`/asterisk-logs`).
 - Failed registration threshold & PJSIP ACL safelist: **Security → Fail2ban → PJSIP ACL** (`/fail2ban?tab=pjsip_acl`).
-- Spoken status messages: **System → PBX Settings → Ringtone** (`/asterisk-settings`).
+- Spoken status messages: **PBX → Sounds → Ringtone** (`/sounds?tab=ring`).
 
 ## Adaptive jitter buffer
 
@@ -20,6 +20,12 @@ Jitter buffering smooths out network packet arrival timing variations on VoIP ca
 
 - **Fax exemption:** Jitter buffering is automatically bypassed for faxes. Reshaping audio packet timing
   disrupts T.30 / T.38 modem handshakes and causes faxes to drop.
+- **Ubuntu 26.04 stock Asterisk note:** On servers running Ubuntu 26.04's unpatched `asterisk` package
+  (`1:22.5.2~dfsg+~cs6.15.60671435-1`), synthetic `seqno == 0` frames emitted by the adaptive jitter
+  buffer can trigger `2016_opus_plc.patch` inside `MixMonitor` and produce one-sided call recordings
+  even on non-transcoded G.711 calls. Switching **Jitter Buffer Mode** to **Disabled (Off)** avoids
+  that trigger until Ubuntu ships the SRU — see
+  [Extensions → Ubuntu 26.04 stock Asterisk](extensions#intermittent-one-way-audio-on-transcoded-calls-ubuntu-2604-stock-asterisk).
 
 ## SIP protocol timers & Max-Forwards
 
@@ -95,7 +101,7 @@ bell and e-mails administrators.
 
 ## Spoken status instead of tones
 
-**PBX settings → Ringtone** (applied with *Apply*).
+**PBX → Sounds → Ringtone** (`/sounds?tab=ring`, applied with *Apply*).
 
 When an internal call to an extension ends because the extension is busy, does not answer, or is
 unreachable (and no voicemail or call forwarding takes the call), callers can hear a spoken explanation
@@ -112,3 +118,11 @@ in their own language instead of only a busy or congestion tone:
   never answered, preventing call charges.
 - **Default:** Off (Tone only) for all three conditions. Each can be set independently to *Tone only* or
   *Spoken message*.
+- **Queue and ring group members:** a queue or ring group rings each member through the member's
+  extension. A member that is busy, does not answer or is unreachable plays no message there, just as
+  the member's voicemail does not take the call. Otherwise a sequential ring group would tell the caller
+  that one member is on the phone before ringing the next. A blind transfer to an extension still plays it.
+- **Languages without the no-answer sentence:** Asterisk's Spanish prompts, for example, have no
+  *number-not-answering*. For such a language (one that has *vm-nobodyavail*), the no-answer message
+  becomes *"Nobody is available to take your call. Please try again."* in that language, instead of
+  the English sentence followed by the local "please try again".

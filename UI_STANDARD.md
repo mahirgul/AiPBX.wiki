@@ -2,8 +2,8 @@
 
 This document defines the canonical UI design and implementation standard for all AiPBX portal pages (`web/templates/views/`, `web/src/ui_helpers.php`, `web/assets/css/`, `web/assets/js/`, and `web/lang/`).
 
-- **Canonical reference view:** [`web/templates/views/ring_groups/index.php`](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/web/templates/views/ring_groups/index.php)
-- **Automated linter / test suite:** [`web/tests/unit/UiConsistencyTest.php`](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/web/tests/unit/UiConsistencyTest.php)
+- **Canonical reference view:** [`web/templates/views/ring_groups/index.php`](https://github.com/mahirgul/AiPBX/blob/main/web/templates/views/ring_groups/index.php)
+- **Automated linter / test suite:** [`web/tests/unit/UiConsistencyTest.php`](https://github.com/mahirgul/AiPBX/blob/main/web/tests/unit/UiConsistencyTest.php)
 
 ---
 

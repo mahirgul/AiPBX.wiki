@@ -56,7 +56,7 @@ Paste it before `</body>` on the website, and add the site to the widget's allow
 **Try it** (▶) opens a page on the portal with the same code.
 
 **WordPress**: click the **WordPress (.zip)** download button on *Integrations → Web widgets*
-(`/web-widgets?download=wordpress`, packaged from [`plugins/web-widgets/wordpress/aipbx-call-widget`](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/plugins/web-widgets/wordpress/aipbx-call-widget)),
+(`/web-widgets?download=wordpress`, packaged from [`plugins/web-widgets/wordpress/aipbx-call-widget`](https://github.com/mahirgul/AiPBX/blob/main/plugins/web-widgets/wordpress/aipbx-call-widget)),
 upload it under *Plugins → Add New → Upload*, activate it, and either paste the embed code or
 connect via REST API v1 under *Settings → AiPBX Call Widget*. The button shows on every page, or
 only on pages with the `[aipbx_call_widget]` shortcode (use `[aipbx_call_widget id="w_..."]` to

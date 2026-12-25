@@ -22,7 +22,7 @@ symmetric_transport=yes
 ```
 
 Then press **Apply**. Your value replaces the generated one, and the list shows which value it replaced. Options are kept in the database and written to
-`pjsip_zz_advanced.conf`, added to the generated section with `[name](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/+type=endpoint)`.
+`pjsip_zz_advanced.conf`, added to the generated section with `[name](+type=endpoint)`.
 
 Endpoint-level NAT settings such as `rtp_symmetric`, `force_rport`, `rewrite_contact` and `direct_media` can be set for a
 single phone this way. Trunks have them on their own page.
@@ -66,7 +66,7 @@ A few things differ from PJSIP:
 ## Raw text
 
 **Raw text** is your own part of a file, with its `[sections]`. Asterisk's load result decides whether it is accepted.
-The lines refused above and all `#` directives are refused here too. An addition such as `[sales](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/+)` is left out once
+The lines refused above and all `#` directives are refused here too. An addition such as `[sales](+)` is left out once
 that section no longer exists, because it would stop Asterisk reading the rest of the file.
 
 Objects you create here or with **New object** do not appear on the Trunks or Extensions pages, and routes do not offer them.

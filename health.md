@@ -16,7 +16,7 @@ Saving settings preserves the active tab automatically.
 
 | Check | Default | Warning / failed when |
 |-------|---------|------------------------|
-| Asterisk | 5 min | Asterisk does not answer (failed); a security update (OpenSSL, the C library, SRTP …) waits for an Asterisk restart and the [night restart window](pbx-tuning#safe-night-maintenance-restart-window) is off (warning). Updates of other libraries are not reported |
+| Asterisk | 5 min | Asterisk does not answer (failed); a security update (OpenSSL, the C library, SRTP …) waits for an Asterisk restart and the [night restart window](pbx-tuning#safe-night-maintenance-restart-window) is off (warning); Ubuntu 26.04's unpatched `asterisk` `1:22.5.2~dfsg+~cs6.15.60671435-1` package is installed (info — [known PLC patch bug](extensions#intermittent-one-way-audio-on-transcoded-calls-ubuntu-2604-stock-asterisk), never an alarm). Updates of other libraries are not reported |
 | Database | 5 min | MariaDB does not answer |
 | Web portal | 5 min | the sign-in page does not answer 200 |
 | Chat service | 5 min | `aipbx-chat` is not running |
@@ -29,7 +29,7 @@ Saving settings preserves the active tab automatically.
 | Outgoing faxes | 1 h | faxes waiting to be sent for over an hour |
 | Call records | 15 min | Asterisk has handled calls since it started (15 min or more ago) but none reached the call history — the CDR database connection is broken; restart Asterisk |
 | Trunk limits | 5 min | a trunk refused calls over its channel or calls-per-minute limit in the last 15 minutes (see [Trunks](trunks#limits)) |
-| Failed registrations | 15 min | failed SIP registrations or auth attempts in Asterisk's security log exceed the threshold in 15 minutes (see [PBX tuning](pbx-tuning#failed-registration-alarm)) |
+| Failed registrations | 15 min | failed SIP registrations or auth attempts in Asterisk's security log exceed the threshold in 15 minutes (see [PBX tuning](pbx-tuning#failed-registration-alarm--pjsip-acl)) |
 | Call quality | 5 min | a trunk or extension is losing audio (from RTCP, see [Call quality](call-quality)); not used while signaling capture is off |
 | Other alerts | 5 min | problems raised in the alert bell (plugins, failed [scheduled tasks](scheduled-tasks#alarms-and-audit-log)), so they are e-mailed too |
 | DHCP / TFTP / FTP | 15 min | switched on, but the service does not run |

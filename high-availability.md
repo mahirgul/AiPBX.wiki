@@ -143,7 +143,7 @@ sudo systemctl stop \
 | Custom prompts & hold music | Yes | Synced inside `config.tgz` |
 | Recordings, faxes, and local voicemail audio files | No | Sync separately (S3 offload, `rsync`, or `aipbx-ha` `sync_media`) |
 | Runtime Asterisk `AstDB` state (DND, call-forward toggles, spam list cache) | Partial (regenerated via `Apply` / blacklists) | Synced automatically by `aipbx-ha` (excluding `/registrar/` and `/dundi/`) |
-| VPN device enrolments (`/var/lib/aipbx-vpn/`) | Skipped on untrusted `--import` | Synced by `aipbx-ha` (excluding `run/`) or `aipbx-backup` SSH mirror on trusted nodes |
+| VPN device enrolments and Tailscale identity (`/var/lib/aipbx-vpn/`) | Skipped on untrusted `--import` | Synced by `aipbx-ha` (excluding `run/`) or `aipbx-backup` SSH mirror on trusted nodes |
 
 ### 4. Promoting the Standby Node
 
@@ -188,6 +188,6 @@ Never reconnect a repaired former primary node straight to the production LAN/WA
 
 ## Planned Native Active/Standby Roadmap (`aipbx-ha`)
 
-Native Active/Standby clustering (`aipbx-ha`, [issue #203](https://github.com/mahirgul/AiPBX/issues/203)) ships both phases described in the [Roadmap](roadmap#larger-proposals--research-notes):
+Native Active/Standby clustering (`aipbx-ha`, [issue #203](https://github.com/mahirgul/AiPBX/issues/203)) ships both phases described in the [Roadmap](roadmap):
 - **Phase 1 — Managed Warm-Standby (`aipbx-ha`):** Automated MariaDB + config/key/plugin/AstDB state synchronization from primary to standby with single-command controlled switchover (`aipbx-ha promote --switchover --yes`) or failover (`aipbx-ha promote --yes`) without split-brain risk.
 - **Phase 2 — Optional L2 Auto-Failover:** Opt-in `keepalived` VRRP Virtual IP with mandatory `nopreempt` (so a recovered node never hijacks active trunks back automatically) and the **System → High Availability** screen (`/high-availability`) in the portal.

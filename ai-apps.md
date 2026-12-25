@@ -1,6 +1,6 @@
-# AI applications (Plugin)
+# AI Voice Apps & Built-in AI Agent
 
-> **Plugin (`ai-apps`)**: Optional plugin from the official catalog. Enable it under **Integration → Plugin Catalog** (see [Plugin system & developer guide](plugin-development)).
+> **Built-in (`/ai-agent`)**: Conversational voice agents are built directly into AiPBX under **AI → AI Agent** (superseding the legacy `ai-apps` plugin). See also [AI Voice Agent & Settings](ai-settings).
 
 **AI → Applications** (admin only) are AI features that take calls. Each application has an
 **internal number** (dial it from an extension) and can be chosen as a destination wherever
@@ -325,7 +325,7 @@ entering the application. Use that variable in the SQL ownership predicate.
 Without a verified ID the query returns `verification_required`. Caller ID and
 the display name do not verify identity.
 
-Upload [the Turkish example TXT](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/plugins/ai-knowledge/guides/ornek-muhasebe-teknik.txt)
+Upload [the Turkish example TXT](https://github.com/mahirgul/AiPBX/blob/main/plugins/ai-knowledge/guides/ornek-muhasebe-teknik.txt)
 to a knowledge collection, index it, and choose that collection in the application.
 Ask the assistant in its instructions to consult the collection for billing and
 technical routing rules before choosing a query.

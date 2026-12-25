@@ -2,7 +2,7 @@
 
 Welcome to the **AiPBX** documentation wiki — automatically synced from [`docs/`](https://github.com/mahirgul/AiPBX/tree/main/docs).
 
-- **Quick Start:** [Installation Guide](Install) · [Portal Overview](portal) · [Troubleshooting](troubleshooting)
+- **Quick Start:** [Installation Guide](Install) · [Architecture](Architecture) · [Portal Overview](portal) · [Troubleshooting](troubleshooting)
 - **Community & Updates:** [r/AiPBX](https://www.reddit.com/r/AiPBX/) · [YouTube (@aipbx)](https://www.youtube.com/@aipbx) · [Changelog](Changelog)
 
 ---
@@ -20,6 +20,7 @@ Welcome to the **AiPBX** documentation wiki — automatically synced from [`docs
 - [Trunks](trunks)
 - [Inbound routes (DIDs)](inbound-routes)
 - [Outbound routes](outbound-routes)
+- [Ring Groups](ring-groups)
 - [Queues and the agent screen](queues)
 - [Queue callbacks](queue-callbacks)
 - [Time Conditions and Holidays](time-conditions)
@@ -54,15 +55,14 @@ Welcome to the **AiPBX** documentation wiki — automatically synced from [`docs
 - [Probing SIP over the WebSocket a browser phone uses](ws-sip-probe)
 - [Signaling capture](signaling)
 
-## Voice AI & Assistant
+## Voice AI & MCP
 - [Local TTS (Plugin)](local-ai)
 - [Cloud AI services (Plugin)](cloud-ai)
 - [Cloud TTS (Plugin)](cloud-tts)
 - [AI Screens & Architecture (/ai-agent, /ai-local, /ai-cloud, /ai-tts, /ai-voicemail, /ai-call-analysis)](ai-settings)
-- [AI applications (Plugin)](ai-apps)
+- [AI Voice Apps & Built-in AI Agent](ai-apps)
 - [AI gateway: synchronous chat contract (version 1)](ai-gateway)
 - [AI Voicemail Summaries & Transcripts](ai-voicemail)
-- [PBX Assistant (Plugin, experimental)](assistant)
 - [PBX MCP Server pilot](pbx-mcp)
 - [Auto dialer & AMD campaigns (Plugin)](auto-dialer)
 - [External databases](external-databases)
@@ -102,12 +102,14 @@ Welcome to the **AiPBX** documentation wiki — automatically synced from [`docs
 - [Translating AiPBX](translating)
 
 ## Developers & Architecture
+- [AI PBX — System Architecture & Design Specification](Architecture)
 - [System map (for administrators)](system-map)
 - [REST API v1 & Outbound Webhooks](rest-api-v1)
 - [Plugin System & Developer Guide](plugin-development)
 - [Containerless Per-Plugin Isolation (systemd + Unix Sockets)](plugin-isolation)
 - [Theme & Slot Layout Architecture](theme-and-slot-architecture)
 - [AiPBX Portal UI Design Standard](UI_STANDARD)
+- [Contributing to AI PBX](Contributing)
 - [Privileged job logs](root-log-paths)
 - [Privileged job state and portal input](root-state-paths)
 - [Roadmap](roadmap)

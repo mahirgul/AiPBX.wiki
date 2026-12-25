@@ -11,6 +11,37 @@ the git tag message and the GitHub Release notes, and installations show it as
 
 ---
 
+## 1.86.0
+
+> 🌍 **A heartfelt thank you to our global community:** This has been one of the most productive weeks in AiPBX's history thanks to extraordinary international collaboration — **26 merged community pull requests**, real-world production testing across Europe and Asia, deep SIP/Asterisk/Exchange diagnostics, and upstream Ubuntu Launchpad bug reports. Thank you to **@soymgomez**, **@gao385573958**, **@phb911**, and **@kbekus** for helping make AiPBX stronger for everyone!
+
+### Added
+
+- **Tailscale VPN client & High Availability node checks (#256).** Added built-in Tailscale tailnet client integration keeping logs and updates local, HA warning when a node lacks the Tailscale package, and hardened install/cleanup plus trunk and self-IP guards.
+- **Major desk-phone provisioning expansion (#258, #259, #260, #265, #266).** Added **26 Grandstream models** with expansion-module key writing and per-model account/language/time templates, **NEC DT900 series** (DT920/DT930) provisioning, **Yealink T21P** & older firmware names with automatic Daylight Saving Time configuration, and custom default/per-region SIP transport selection.
+- **PBX call-flow controls & announcements (#238, #239, #240, #241, #242).** Added day-of-month and month rules to Time Groups (#238), configurable post-announcement destinations on Sounds (#239), agent-answer whisper announcements via member `Dial()` (#240, #241), and Ring Group member-state filtering (`every member`, `not on a call`, `idle`, #242).
+- **AI voice, Qwen DashScope, OpenAI-compatible TTS & local models (#253, #254, #255, #268, #271, #272, #276).** Added **Qwen Speech-to-Text** via DashScope native ASR API (#268, #272) and Qwen Realtime `pcm16` + workspace MaaS domain support (#253–#255), **OpenAI-compatible TTS** (`openai_compat`) in portal TTS Studio & AI Apps (#276), **Chinese pinyin Piper voices** via `pypinyin` (#271), **tiny-voca-de v0.2.0** German local ONNX TTS, 10 ms barge-in fade-out, LLM prompt caching split, and MCP Tool Use Examples.
+- **Enterprise SSO profile photo & extension sync (#233).** Added first-sign-in extension assignment from OIDC IdP claims (with nested claim path & concurrency guards) and automatic user profile photo sync from OIDC claims and SAML attributes.
+- **Call Events & Ubuntu 26.04 Asterisk PLC advisory (#243, #244, #246, #277).** Added routed DID/number reporting and `agent_name` to call events, UDPTL port validation in the firewall matrix, and an automatic `HealthChecks` advisory + documentation (`docs/extensions.md`, `docs/recordings.md`) for Ubuntu 26.04's stock `asterisk` `2016_opus_plc.patch` bug (Debian `#1151451`, Ubuntu `LP#2053070` / `LP#2193661`).
+
+### Security
+
+- **12-phase full-stack security & architecture audit (`Phases 1–12`).** Completed a comprehensive end-to-end audit across OS privilege boundaries & installer (`aipbx-priv`, `aipbx-ha`, `aipbx-vpn`, `aipbx-restore`), MariaDB database isolation & 10 `SQL SECURITY INVOKER` views (`Phase2SchemaHardening`), portal auth/RBAC/MFA/SSO (`Phase3AuthSecurityHardening`), Asterisk 22/PJSIP/AGI/AMI/HEP & codec installers, phone provisioning, PBX routing/CC/CDR/fax/backup, REST API v1/webhooks, Go chat/S3/LDAP, local & cloud AI runtime (`Phase9AiJobBackoff`), plugin isolation/schema validator/`pbx-mcp`, zero-baseline PHPStan, and `DocsService` SVG sandbox isolation.
+
+### Changed
+
+- **PBX Settings, Reverse Proxy matrix & localized built-in labels (#237, #262, #263).** Consolidated **PBX Settings** and **Transports** under the PBX menu with a single-writer summary (#237), replaced the static Reverse Proxy firewall script generator with a live dynamic port/NAT matrix (#263), localized built-in feature code titles and pause reason names across all 24 languages without overwriting custom labels (#262), and added a clear personal-theme override notice with one-click reset on **Brand Settings → Theme & Layout**.
+- **Codec delivery & G.729 v2.0.1 / Open-Source Opus hardening.** Pinned hardened `AiPBX-g729` (steady-tone & ABI upgrade/recovery) and `AiPBX-open-opus` installers with post-`apt` reconciliation and CLI-based Asterisk detection.
+
+### Fixed
+
+- **Live-LXD & production fixes.** Fixed `/chat/ws` browser WebSocket `CheckOrigin` rejections by proxying via `mod_proxy_http` (`upgrade=websocket`) with `X-Forwarded-Proto "https"` and local interface IP origin support; allowed Gravatar origins in Apache CSP (`img-src`) with `referrerpolicy="no-referrer"`; fixed `aipbx-cert` mode shadowing (`0750`), `aipbx-restore` stock Asterisk comment false-positives & MariaDB 11.8 CLI flags (`--database=` vs positional `--binary-mode --one-database`), CLI `seed_examples.php` missing `formatPhoneModes()`, and standalone `/meet/{token}` lobby `h()` crash.
+- **Community-reported bugs & operations (#230–#232, #234–#236, #245, #247–#249, #261, #264, #267, #269, #270, #274).** Fixed `firewall-cmd` / `fail2ban-client` overview speed (#230, #231), inbound routes API `sort_order` (#232), status prompts & Spanish no-answer (#234), SIP Traffic Calls `INVITE` filtering (#235), dynamic NAT SIP port advice (#236), inbound trunk own-user DID routing (#245), installer `umask 022` (#247), webhook worker plugin reload (#248), orphan fax number cleanup (#249), Break Reasons HTTP 503 (`PBXHelper`, #261), softphone call control persistence during menu navigation (#264), NEC DT820/DT830 reboot loop, manual recording transcription language/retry/error link (#267), non-espeak Piper voice filtering (#269), `/ai-local` stale SPA poll timer (#270), and `TrunkService::parseSipHeaders()` character handling (#274).
+
+*Community contributors thanked in this release: @soymgomez, @gao385573958, @phb911, and @kbekus — with companion community plugin updates (`exchange-ews-sync` v0.1.2 for Exchange 2013/2016/2019/SE & 20-plugin hardening) shipping alongside in `AiPBX-plugins`.*
+
+---
+
 ## 1.85.0
 
 ### Added
@@ -538,7 +569,7 @@ See the [PBX MCP setup guide](https://github.com/mahirgul/AiPBX/blob/v1.82.10/do
 - **Optional call detectors:** two small models, installed with one click on *Local AI → Hugging Face* (3 and 9 MB, nothing is added to the installation): *Silero VAD* tells a voice from line noise, *Smart Turn* decides from the sound whether the caller has finished (0.4 s for a finished sentence, up to 1.6 s for an unfinished one, instead of a fixed 0.8 s). An agent chooses them under *Advanced settings*; the default is the standard detection and every decision is in the AI call log. See [Local AI models](local-ai).
 - **Goodbye ends the call:** a short goodbye or thank you from the caller (*thanks, goodbye*, or *no, thank you* after *anything else?*) and a goodbye from the agent itself end the call, also when a small model would carry on. English, Turkish and German; a longer sentence, or thanks for the answer to a question, still goes to the model.
 - **Barge-in:** a cough or a *mm-hm* no longer stops a prompt; the caller has to talk for a quarter of a second.
-- **Documentation:** every help box links to its page of the documentation (Help on this server for administrators). New diagrams show [caller ID](caller-id) for outgoing and incoming calls, a call of the [built-in AI agent](ai-apps#how-a-call-goes) and the [PBX Assistant](assistant).
+- **Documentation:** every help box links to its page of the documentation (Help on this server for administrators). New diagrams show [caller ID](caller-id) for outgoing and incoming calls, a call of the [built-in AI agent](ai-apps#how-a-call-goes) and the legacy PBX Assistant (`docs/assistant.md`, later retired).
 - **Call reports:** each row of the AI call log downloads as a file with the call's settings, timings, notes and what was said, without any key, for a support request.
 - **AI Agent calls:** the agent list shows the last 30 days (calls, handed over, finished, not understood, hung up, turns), and the last 90 days download as CSV. An e-mail address per agent receives every call's conversation and summary with the caller's last recording.
 - **Local AI voices:** each voice has folded *Voice settings*: speed, speaker (voices with several speakers) and the pause between sentences. They apply to every call and test.
@@ -607,7 +638,7 @@ A large release: the CRM layer (address book, live call events, Connections, Odo
   - Several accounts per cloud provider.
   - **AI Agent** (AI → AI Agent): a built-in voice agent with your knowledge collection. It can transfer calls and look up data over HTTP or in an external database, and the caller can interrupt it ([docs/ai-apps.md](ai-apps#built-in-ai-agent)).
   - A durable AI job queue with retries, now used by voicemail and call analysis.
-  - ([docs/ai-settings.md](ai-settings), [docs/assistant.md](assistant))
+  - ([docs/ai-settings.md](ai-settings); legacy `docs/assistant.md` later retired)
 - **PBX:**
   - **Holiday calendars:** typed in, imported from an `.ics` file, or read daily from an `.ics` address; time groups pick them ([docs/time-conditions.md](time-conditions)).
   - **Follow Me:** up to 5 numbers per extension, one after the other or all together. "Press 1 to accept" keeps a mobile's voicemail from taking the call ([docs/extensions.md](extensions#follow-me)).

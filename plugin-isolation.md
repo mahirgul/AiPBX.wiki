@@ -2,7 +2,7 @@
 
 AiPBX runs on lean VoIP servers where Docker-per-plugin daemons waste memory and complicate live telephony state. Instead, plugins can opt into **containerless kernel isolation**: each isolated plugin executes inside its own hardened **systemd service unit** under an ephemeral `DynamicUser` and communicates with the PHP portal strictly over a permission-restricted **Unix-domain socket**—with zero exposed TCP ports and zero duplicate container runtimes.
 
-See also: [Plugin system & developer guide](plugin-development) · [Security architecture](Security-Policy) · [System map](system-map) · [Security regression tests](security-regression-tests)
+See also: [Plugin system & developer guide](plugin-development) · [Security architecture](security) · [System map](system-map) · [Security regression tests](security-regression-tests)
 
 ![Containerless per-plugin systemd isolation and Unix-socket edge proxy](https://raw.githubusercontent.com/mahirgul/AiPBX/main/docs/img/plugin-isolation.svg)
 

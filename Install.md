@@ -92,7 +92,7 @@ The one-line installation path obtains the repository before those steps are nee
 
 Install and upgrade also separate runtime and migration database credentials, prepare protected
 job state/log directories, and apply the service sandbox configuration. See
-[Security](Security-Policy#database-and-asterisk-privileges) for the ownership model. An upgrade
+[Security](security#database-and-asterisk-privileges) for the ownership model. An upgrade
 preserves existing credentials; do not copy migrator credentials into the portal environment.
 
 ---
@@ -173,7 +173,7 @@ portal's **Firewall** page, or with `firewall-cmd`. Ports opened by default:
 Do not enable `ufw` on top of this.
 
 **Recommended:** if only your carrier and local phones use SIP, allow 5060/5061 only from those
-addresses instead of the whole internet — see [docs/security.md](Security-Policy#firewall).
+addresses instead of the whole internet — see [docs/security.md](security#firewall).
 
 ### 3.5 Certificates
 One certificate serves the portal, TURNS and SIP-TLS. Manage it on **Security → Certificates**: get a
@@ -206,7 +206,7 @@ Call recordings are not included — copy `/var/spool/asterisk/monitor` separate
 with `zcat db.sql.gz | sudo mysql` and the files with `sudo tar xzf config.tgz -C /`. Other databases on the same server are not backed up.
 
 ### 3.8 Next Steps
-Trunks, routes, roles, recordings, sounds and troubleshooting: [documentation](docs/README.md).
+Trunks, routes, roles, recordings, sounds and troubleshooting: [documentation](Home).
 
 ---
 

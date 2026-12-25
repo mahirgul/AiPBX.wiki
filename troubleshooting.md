@@ -61,7 +61,7 @@ The states: *Answering* (`Avail`), *Registered* (`NonQual`: registered, not chec
 - Check **Pending Changes**: a change that could not be written or loaded stays in the list; the error is shown on Apply and kept in the audit log.
 - The portal must be able to write `/etc/asterisk/pbx/`. If Apply reports *"Read-only file system"*,
   the Apache override is missing — run `sudo bash /opt/aipbx/install.sh --upgrade`
-  (see [Security → Apache sandbox](Security-Policy#apache-sandbox)).
+  (see [Security → Apache sandbox](security#apache-sandbox)).
 - Regenerate every configuration from the database: `cd /opt/aipbx/web && sudo php src/asterisk_sync.php`
   (reloads only, calls are not dropped).
 
@@ -278,7 +278,7 @@ save and inspect their changes before restoring anything; do not discard local w
      sudo -u www-data php /opt/aipbx/web/bin/call_events.php --daemon --print
      ```
      Place one internal and one external call and verify `call.ringing`, `call.offered`, `call.answered`, `call.completed` appear, then start the service again (`sudo systemctl start aipbx-call-events`).
-  3. Under **Integration → Connections**, click **Test** on the connection to verify HMAC-SHA256 webhook delivery (`webhook.test`). Private/loopback/CGNAT targets (`100.64.0.0/10`, `10.0.0.0/8`, `192.168.0.0/16`, `127.0.0.0/8`) are blocked by SSRF protection unless `ALLOW_PRIVATE_WEBHOOKS=1` is set in `/etc/ai-pbx.env`.
+  3. Under **Integration → Connections**, click **Test** on the connection to verify HMAC-SHA256 webhook delivery (`webhook.test`). Private/loopback/CGNAT targets (`100.64.0.0/10`, `10.0.0.0/8`, `192.168.0.0/16`, `127.0.0.0/8`) are blocked by SSRF protection unless `ALLOW_PRIVATE_WEBHOOKS=1` is set in `/etc/ai-pbx.env`. For a device in your tailnet, list its address on the Tailscale tab instead ([VPN](vpn)).
   4. If REST API calls (`POST /api/v1/calls/originate`, `/api/v1/contacts`, `/api/v1/recordings/{id}`) return `403`, verify the token's IP/CIDR allowlist and scopes under **Integration → Connections** or **REST API Keys**.
 
 ## Phonebook caller name (`CALLERID(name)`) or web caller card missing

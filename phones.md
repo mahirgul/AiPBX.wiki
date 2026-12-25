@@ -2,7 +2,7 @@
 
 **Provisioning → Phones** sets up SIP desk phones without typing anything on them: the phone fetches its
 configuration over HTTPS from AiPBX and registers with the right extension, keys and settings.
-Supported: **Yealink**, **Grandstream**, **Fanvil**, **Snom** (including the D865), **Gigaset**, **Cisco SPA**, **Poly** and **NEC** DT700/DT800 (`156` models listed on the page).
+Supported: **Yealink**, **Grandstream**, **Fanvil**, **Snom** (including the D865), **Gigaset**, **Cisco SPA**, **Poly** and **NEC** DT700/DT800/DT900 (`185` models listed on the page).
 Cisco's enterprise **7900/8800 series** (CallManager firmware) are supported too, but they need firmware, an
 Asterisk patch and a folder of shared files that AiPBX cannot ship: see [Cisco 7900 / 8800 series](cisco-callmanager).
 A 7900 that is still running SCCP firmware is switched to Cisco's SIP load as part of provisioning — name the
@@ -216,11 +216,11 @@ on the user's own number.
 |--------|---------|----------|
 | Yealink | `account.N.*`, the key's `line = N` | 2 (T31G), 4 (T33G), 12 or 16 on the larger models |
 | Snom | identity `idx="N"`, the key's `context="N"` | 4 (D315, D715), 12 on the others |
-| Grandstream | accounts 2 to 4 (P401…, P501…, P601…); the phone puts each on its next line key by itself | 2 (GRP2612), 4 on the others |
+| Grandstream | accounts 2 and up (P401…, P501…), and the account of the line key | 1 (GXP1610, GXP1615) to 16 (GRP2615, GRP2616, GRP2636, GRP2650, GRP2670, GXV) |
 
 A key beyond what the model registers, or one whose extension is no longer device only, falls back
 to the user's own line. Other vendors keep a single account. The Grandstream P-values are from the
-vendor's list and not yet confirmed on a phone.
+vendor's configuration templates and not yet confirmed on a phone.
 
 Empty keys are cleared on the phone, so a key removed on the page disappears from the phone too.
 **Copy to other users** gives the same layout to several users at once ("the same 15 keys for the
@@ -228,9 +228,32 @@ sales team").
 
 Limits in this first version:
 
-- **Grandstream:** only the first 7 multi-purpose keys are written (the P-values of later keys and
-  of the GXP2200EXT module differ by model and firmware).
+- **Grandstream:** every key of the phone is written, from the vendor's configuration templates. On models
+  with multi-purpose keys beside the screen (GRP2604, GRP2614, GRP2616, GRP2634, GRP2636, GXP1628, GXP1630,
+  GXP2130, GXP2160) these come first and the line keys with their further pages follow; a Line key works only
+  on the latter. An empty line key goes back to the factory setting. The GXP1620 and GXP1625 take only Line and
+  Speed dial, the GXP1628 and GXP1630 have no Do not disturb key, and the Android phones (GXV, WP856) take BLF,
+  Speed dial and Call park on 160 virtual keys. The page names the types a model takes. The GXP1760, GXP1780 and GXP1782 are not
+  in the vendor's templates: only their first 7 keys are written, as before, on the older GXP models' P-values.
+  Expansion modules have a page each (40 keys, up to 4) on the GRP2615, GRP2624, GRP2624 Pro, GRP2650, GRP2670,
+  GXP2140 and GXP2170; leave the phone's *One Page Display Mode* off, as it halves the keys per module.
+  Checked against the templates, not yet on real phones.
+- **Grandstream hotel phones (GHP):** speed dial only. The programmable keys come first; the last 10 positions are the
+  phone's speed dial list. The WP phones other than the WP856 and the GAC conference phones get no keys: the *Quick
+  Access* list of the WP816, WP826 and WP836 holds shortcuts from the factory that would be lost.
+- **Grandstream DECT bases (DP750, DP752, DP755):** one extension per base, which rings on all its handsets at
+  once. Assign other extensions to single handsets on the base's own page.
+- **Grandstream language and time:** a display language the model lacks becomes English. The DECT bases, the GAC2570 and
+  the GHP61x/62x have no such setting. The GXV phones, WP820, WP856 and GAC2570 only take a time zone from their own list: another zone
+  becomes one with the same time all year, and UTC, which has none, is not written.
+- **Yealink T21P and T21P E2:** the T21P ends at firmware 72 and gets the setting names of that version; its display has no
+  other languages than English, German, French, Turkish, Italian, Polish, Spanish and Portuguese (its web page only English, German,
+  Turkish and Italian), and it has no Opus. The T21P E2 gets the names of firmware 80 and those of later versions. Both are
+  past the vendor's end of life. Checked against the vendor's guides, not yet on real phones.
 - **Fanvil:** expansion modules are not written yet; codecs stay at the phone's defaults.
+- **Yealink daylight saving time:** the phone gets the change dates of the chosen time zone and changes its clock by
+  itself. Where they follow no weekly rule (Egypt, Israel, Chile), it gets the next two dates: provision the phones again
+  once a year. Checked against the vendor's guides, not yet on real phones.
 - **Snom:** keys are one list (`fkey` 0…): the D7 module keys follow the phone's own keys. Park
   keys are `orbit` keys.
 - **Cisco SPA:** line keys use *Extended Function* (`fnc=blf+sd+cp`, `sd`, `prk`, `dnd`), SPA500S
@@ -238,7 +261,7 @@ Limits in this first version:
 - **Poly:** keys use line key reassignment; BLF keys watch the number, speed dial and park keys
   are *automata* entries of the same list (they dial without a lamp). Expansion module keys follow
   the phone's own keys.
-- **NEC:** the file follows NEC's data file template for DT700/DT800 group by group. The phone
+- **NEC:** the file follows NEC's data file template for DT700/DT800/DT900 group by group. The phone
   checks every value against its schema and rejects the **whole file** when one is out of range
   (syslog: *XmlConfig: configuration is invalid*, then it restarts), so AiPBX keeps to the schema:
   the NTP and syslog servers are written only as IP addresses (a name is left empty), the display
@@ -297,7 +320,7 @@ Some limits:
 
 - **A phone has to reach the server once.** It learns its first address from DHCP, plug and play or a URL you enter; the region's settings arrive with its file.
 - **Outside phones need more than this.** The server's NAT settings, firewall and certificate have to be right too.
-- **Allowed networks stay general.** To give a region its own SIP port, add a transport for it first (*System → Transports*).
+- **Allowed networks stay general.** To give a region its own SIP port, add a transport for it first (*PBX → Transports*).
 - **TCP is written for Yealink, Grandstream, Fanvil, Snom, Cisco SPA and Poly.** NEC and Cisco CallManager phones stay on UDP when TCP is chosen, as their values for it are not confirmed.
 
 ### SIP over TLS on port 443

@@ -11,7 +11,8 @@ The installer configures **firewalld** (ufw is disabled) and opens the ports lis
   on it, so you can close the web page on the internet card and keep it on the office card. **Use
   general rules** takes a card back to the common rules.
 - **Virtual interfaces** with rules of their own (a VPN, for example) do not take the common rules:
-  their tab lists everything they open.
+  their tab lists everything they open. Tailscale is one of them: AiPBX's zone decides what the tailnet
+  reaches, because Tailscale's own firewall rules, which let everything in, are off ([VPN](vpn)).
 - **Turn off / Turn on:** try a change without deleting the rule; it comes back as it was. A custom
   rule can only be removed.
 - **Source:** with an address or network, only that source may use the port.
@@ -74,7 +75,7 @@ rule. WebSocket ports are handled separately from these SIP listeners.
 
 - **Failed registration alarm:** The [Failed registrations](health#checks) health check monitors
   Asterisk's security log and alarms in the bell and by e-mail when failed SIP authentication attempts
-  exceed the configured threshold (see [PBX fine tuning](pbx-tuning#failed-registration-alarm)).
+  exceed the configured threshold (see [PBX fine tuning](pbx-tuning#failed-registration-alarm--pjsip-acl)).
 - **Asterisk PJSIP ACL (`res_pjsip_acl`):** `AsteriskAclService` and `SyncPjsipAcl` enforce SIP-layer
   IP/CIDR blocking directly inside Asterisk (`pjsip_acl.conf`, `[aipbx-failed-reg-acl]`, reloaded via
   `res_pjsip_acl.so`) alongside Fail2ban. Managed under *Security → Fail2ban* (`/fail2ban?tab=pjsip_acl`),
